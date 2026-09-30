@@ -1,0 +1,18 @@
+<!doctype html><html lang="ja"><head><meta charset="UTF-8"><title>Text to Sub</title><link rel="stylesheet" href="panel.css"></head><body>
+<main><section id="inputs">
+<button id="timeline" class="wide">現在のタイムラインを選択</button>
+<p id="timelineName" class="file" hidden></p>
+<div class="actions"><button id="script">文書を読み込む</button><button id="paste">原稿を貼り付ける</button></div>
+<p id="scriptName" class="file" hidden></p>
+<button id="generate" class="primary">字幕を生成</button></section>
+<section id="pasteEditor" hidden><textarea id="scriptText" aria-label="原稿" placeholder="原稿を貼り付け"></textarea><div class="actions"><button id="pasteCancel">キャンセル</button><button id="pasteUse" class="primary">使用する</button></div></section>
+<section id="settings" hidden><h2>字幕の生成設定</h2>
+<label class="check"><input id="closeGaps" type="checkbox" checked>字幕間の空白を埋める</label>
+<label>空白を残す間隔 <span class="unit">秒以上</span><input id="longGap" type="number" min="0.1" max="10" step="0.1" value="1.0"></label>
+<label>最大行数<select id="lines"><option value="1">1行のみ</option><option value="2" selected>2行まで</option><option value="3">3行まで</option></select></label>
+<label>1行の文字数 <span class="unit">全角換算</span><input id="columns" type="number" min="8" max="60" value="24"></label>
+
+<div class="actions"><button id="back">戻る</button><button id="start" class="primary">この設定で生成</button></div></section>
+<section id="progress" hidden><h2>字幕を作成中</h2><p id="status" role="status" aria-live="polite"></p></section>
+<section id="done" hidden><h2 id="doneTitle">生成が完了しました</h2><p id="summary"></p><button id="again">もう一度作成</button></section>
+<p id="error" role="alert" hidden></p></main><script src="panel.js"></script></body></html>

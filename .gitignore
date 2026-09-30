@@ -1,0 +1,10 @@
+local-config.json
+runtime/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.log
+*.srt
+*.mp3
+*.aif
+*.wav
