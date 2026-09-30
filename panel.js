@@ -39,7 +39,7 @@ $('start').onclick=async()=>{
   const temp=fs.mkdtempSync(path.join(node('os').tmpdir(),'kotoba-'));
   $('status').textContent='タイムラインの音声を準備しています…';
   const audioPath=path.join(temp,'timeline.aif');
-  const audioResult=JSON.parse(await call('Kotoba.exportTimelineAudio('+JSON.stringify(state.timeline.sequenceID)+','+JSON.stringify(audioPath)+')'));
+  const audioResult=JSON.parse(await call('Kotoba.exportTimelineAudio('+JSON.stringify(state.timeline.sequenceID)+','+JSON.stringify(audioPath)+','+JSON.stringify(path.join(root,'presets','audio-48k.epr'))+')'));
   if(audioResult.error)throw new Error(audioResult.error);
   if(!fs.existsSync(audioPath)||fs.statSync(audioPath).size<128)throw new Error('音声を書き出せませんでした。');
   let scriptPath=state.script;if(state.scriptText){scriptPath=path.join(temp,'script.txt');fs.writeFileSync(scriptPath,state.scriptText,'utf8');}

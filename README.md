@@ -25,7 +25,7 @@ Premiere Pro用の日本語字幕生成パネル。原稿を基準に音声と�
 
 `setup.command` を実行し、Python環境を準備します。Premiereの「ウィンドウ → エクステンション → Text to Sub」から開きます。最初の生成時に音声モデルを取得します。音声と原稿の処理はローカルで実行します。
 
-音声書き出しにはPremiere付属Frame.ioのAIFFプリセットを参照します。この素材は配布物に含みません。プリセットがない環境では書き出しできません。
+音声書き出しには同梱のPCM 48kHz設定を使用します。Frame.ioのインストール場所には依存しません。設定値は従来の実機確認済みAIFF設定を維持しています。
 
 ## 開発とテスト
 
@@ -49,3 +49,11 @@ Pythonテストには `engine/requirements.txt` の依存が必要です。ホ�
 ## 使用プロジェクト
 
 [stable-ts](https://github.com/jianfch/stable-ts)、[faster-whisper](https://github.com/SYSTRAN/faster-whisper)、[BudouX](https://github.com/google/budoux)、[Adobe CEP Samples](https://github.com/Adobe-CEP/Samples/tree/master/PProPanel)を参照・利用しています。`host/json2.js` は [JSON-js](https://github.com/douglascrockford/JSON-js) のPublic Domain実装です。各依存プロジェクトのライセンスは配布元を参照してください。
+
+## 同僚向け試用パッケージ 0.4.0
+
+`distribution/` に日語のインストール・アンインストール・案内を収録。配布ZIPではスクリプトを最上位に配置します。AppleシリコンMacとPremiere Pro 26.5.2に対象を限定し、uv 0.8.22でPython 3.11.13と固定した依存を専用フォルダーに準備します。未署名CEP読み込みの設定は影響を説明し、利用者の明示確認後に変更します。Gatekeeperは変更しません。
+
+[uvのPython管理](https://docs.astral.sh/uv/guides/install-python/)と[Adobe CEP 12の開発拡張設定](https://github.com/Adobe-CEP/CEP-Resources/blob/master/CEP_12.x/Documentation/CEP%2012%20HTML%20Extension%20Cookbook.md)を参照しています。別のMacでの導入確認は配布先の初回試用で必要です。
+
+試用版の独立Python 3.11環境で136秒の実音声を処理し、40件の1行字幕・原稿一致・重複なしを確認しました。9件のPythonテストとホスト模擬試験も通過。同梱設定のPR実書き出しと別Macでのインストーラー全工程は未確認です。

@@ -11,11 +11,11 @@ Kotoba.selectTimeline=function(){
   return JSON.stringify({sequenceID:seq.sequenceID,name:seq.name});
  }catch(e){return JSON.stringify({error:e.message});}
 };
-Kotoba.exportTimelineAudio=function(sequenceID,outputPath){
+Kotoba.exportTimelineAudio=function(sequenceID,outputPath,presetPath){
  try{
   var seq=app.project.activeSequence;
   if(!seq||seq.sequenceID!==sequenceID)throw Error('タイムラインが変わりました。選択し直してください。');
-  var preset=File('/Applications/Adobe Premiere Pro 2026/Adobe Premiere Pro 2026.app/Contents/CEP/extensions/com.adobe.frameio/presets/fio-aiff.epr');
+  var preset=File(presetPath);
   if(!preset.exists)throw Error('音声書き出しプリセットが見つかりません。');
   var result=seq.exportAsMediaDirect(outputPath,preset.fsName,app.encoder.ENCODE_ENTIRE);
   // Export return values differ across Premiere versions; validate the fresh output instead.

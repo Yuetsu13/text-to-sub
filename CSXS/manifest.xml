@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ExtensionManifest Version="7.0" ExtensionBundleId="jp.kotoba.captions" ExtensionBundleVersion="0.3.0" ExtensionBundleName="Text to Sub">
-<ExtensionList><Extension Id="jp.kotoba.captions.panel" Version="0.3.0"/></ExtensionList>
+<ExtensionManifest Version="7.0" ExtensionBundleId="jp.kotoba.captions" ExtensionBundleVersion="0.4.0" ExtensionBundleName="Text to Sub">
+<ExtensionList><Extension Id="jp.kotoba.captions.panel" Version="0.4.0"/></ExtensionList>
 <ExecutionEnvironment><HostList><Host Name="PPRO" Version="[26.0,27.0)"/></HostList><LocaleList><Locale Code="All"/></LocaleList><RequiredRuntimeList><RequiredRuntime Name="CSXS" Version="12.0"/></RequiredRuntimeList></ExecutionEnvironment>
 <DispatchInfoList><Extension Id="jp.kotoba.captions.panel"><DispatchInfo><Resources><MainPath>./index.html</MainPath><ScriptPath>./host/main.jsx</ScriptPath><CEFCommandLine><Parameter>--enable-nodejs</Parameter><Parameter>--mixed-context</Parameter></CEFCommandLine></Resources><Lifecycle><AutoVisible>true</AutoVisible></Lifecycle><UI><Type>Panel</Type><Menu>Text to Sub</Menu><Geometry><Size><Width>430</Width><Height>720</Height></Size><MinSize><Width>350</Width><Height>450</Height></MinSize></Geometry></UI></DispatchInfo></Extension></DispatchInfoList>
 </ExtensionManifest>
